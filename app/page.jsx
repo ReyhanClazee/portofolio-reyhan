@@ -47,6 +47,7 @@ const PROJECTS = [
     keputusan: 'Lokal dan asli utuh: semua proses di perangkat sendiri, hasil masuk folder keluaran, dan target yang mustahil berhenti di batas layak dengan peringatan jujur, bukan dipaksa sampai rusak.',
     demoCats: ['Foto', 'Video', 'Audio'],
     shots: null,
+    caseShots: ['/compressku/dashboard.png'],
     flow: ['Pilih file/folder', 'Kompres lokal', 'Hasil baru, asli utuh', 'Mustahil? Berhenti di batas layak'],
     flowText: ['Pengguna memilih file atau folder media, preset Low/Medium/High/wa, target ukuran, atau preset custom tersimpan.', 'Foto, video, dan audio dikompres massal di komputer sendiri tanpa upload; progress tampil dan bisa resize terminal.', 'Hasil ditulis sebagai file baru di folder keluaran, file asli tidak ditimpa, riwayat sesi tercatat.', 'Kalau target mustahil dicapai, Compressku berhenti di batas minimum layak, menyimpan hasil terkecil yang masih pantas, dan memberi peringatan belum masuk target.'],
     masalah: 'File foto, video, dan audio sering kegedean untuk dikirim, tapi situs kompres online memaksa upload file pribadi ke server orang lain, membatasi jumlah, dan hasilnya tidak selalu sesuai target ukuran platform. Compressku menjawabnya dengan CLI lokal: kompres massal tanpa upload, preset dan target ukuran per platform, preset custom yang bisa disimpan, riwayat, dan config di AppData. Statusnya open source MIT v0.5.0 dengan 44 tes otomatis lolos dan crosscheck; tes Windows sungguhan masih ditunggu, jadi belum diklaim terbukti di Windows.',
@@ -224,9 +225,14 @@ function ProjectPanel() {
                   <button className="btn ghost" onClick={() => setSimFail(true)}>Coba jika gagal</button>
                 </div>
               </div>
-              {p.shots && (
-                <div className="modal-shots">
-                  {p.shots.map((src, i) => <img key={src} src={src} alt={`Screenshot asli ${p.name} ${p.demoCats[i]}`} loading="lazy" />)}
+              {(p.caseShots || p.shots) && (
+                <div className={p.caseShots ? 'modal-case-shot' : 'modal-shots'}>
+                  {(p.caseShots || p.shots).map((src, i) => (
+                    <figure key={src}>
+                      <img src={src} alt={p.caseShots ? `Screenshot dashboard asli ${p.name}` : `Screenshot asli ${p.name} ${p.demoCats[i]}`} loading="lazy" />
+                      {p.caseShots && <figcaption className="demo-note mono">screenshot dashboard asli Compressku</figcaption>}
+                    </figure>
+                  ))}
                 </div>
               )}
               <h4>Masalah</h4><p>{p.masalah}</p>

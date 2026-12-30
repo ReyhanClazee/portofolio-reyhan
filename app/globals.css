@@ -129,6 +129,7 @@ p{line-height:1.65}.lead{font-size:20px;max-width:34em}.role{font-size:19px;colo
 .btn.ghost{background:#fff;color:var(--ink)}
 .modal-shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
 .modal-shots img{height:340px;width:auto;border:2px solid var(--line)}
+.modal-case-shot figure{margin:0}.modal-case-shot img{display:block;width:100%;height:auto;border:2px solid var(--line);box-sizing:border-box}
 .modal-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #ddd2bd;padding-top:18px;margin-top:22px}
 .modal-foot a{color:var(--ink);font-weight:700}
 .linklike{font:inherit;font-weight:700;background:none;border:none;cursor:pointer;padding:0}
