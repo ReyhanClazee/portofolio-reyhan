@@ -23,9 +23,9 @@ const PROJECTS = [
     skill: ['JavaScript', 'HTML/CSS', 'Node.js', 'Vercel', 'yt-dlp/FFmpeg', 'Privasi local-first'],
   },
   {
-    id: 'musehub', num: '02', name: 'Muse Hub', tag: 'Aplikasi Android open source multi-akun Muse (pre-release v0.9.25)',
+    id: 'musehub', num: '02', name: 'Muse Hub', tag: 'Aplikasi Android open source multi-akun Muse (pre-release v0.9.28)',
     live: 'https://reyhanclazee.github.io/Muse-Hub/', repo: 'https://github.com/ReyhanClazee/Muse-Hub',
-    status: 'Pre-release v0.9.25', cta: 'Lihat Muse Hub', kategori: 'Aplikasi Android', peran: 'Pembuat & pengelola', jenis: 'Android · open source',
+    status: 'Pre-release v0.9.28', cta: 'Lihat Muse Hub', kategori: 'Aplikasi Android', peran: 'Pembuat & pengelola', jenis: 'Android · open source',
     pertanyaan: 'Kenapa mengelola banyak akun Muse harus keluar-masuk terus?',
     ringkas: 'Satu aplikasi Android untuk banyak akun Muse: sesi terpisah per akun, chat pribadi dan grup multi-akun, status serta kuota tampil apa adanya.',
     keputusan: 'Status jujur apa adanya: pre-release ditulis pre-release, kuota yang belum diketahui ditulis belum diketahui, bukan dikarang.',
@@ -33,7 +33,7 @@ const PROJECTS = [
     shots: ['/muse-hub/beranda.jpg', '/muse-hub/akun.jpg', '/muse-hub/grup.jpg', '/muse-hub/tugas.jpg', '/muse-hub/pengaturan.jpg'],
     flow: ['Pilih akun', 'Sesi terpisah per akun', 'Chat & status apa adanya'],
     flowText: ['Pengguna memilih akun Muse yang mau dipakai dari daftar akun tersimpan.', 'Tiap akun berjalan dengan sesinya sendiri, tidak tercampur antar-akun.', 'Chat pribadi/grup berjalan dan status serta kuota ditampilkan apa adanya, termasuk yang belum diketahui.'],
-    masalah: 'Mengelola beberapa akun Muse sekaligus itu ribet: sesi tercampur, harus keluar-masuk akun, dan status atau kuota tiap akun tidak terlihat jelas. Muse Hub dibuat sebagai aplikasi Android open source untuk mengelola banyak akun Muse dalam satu tempat, dengan chat pribadi dan grup multi-akun, supaya tiap akun tetap punya sesinya sendiri dan statusnya ditampilkan apa adanya. Statusnya saat ini pre-release v0.9.25 untuk pengujian, jadi belum diklaim aman final dan masih terus diurus.',
+    masalah: 'Mengelola beberapa akun Muse sekaligus itu ribet: sesi tercampur, harus keluar-masuk akun, dan status atau kuota tiap akun tidak terlihat jelas. Muse Hub dibuat sebagai aplikasi Android open source untuk mengelola banyak akun Muse dalam satu tempat, dengan chat pribadi dan grup multi-akun, supaya tiap akun tetap punya sesinya sendiri dan statusnya ditampilkan apa adanya. Versi v0.9.28 sudah lolos test HP: grup multi-akun paralel dengan mode review jalan, markdown dirender rapi, screenshot bisa, dan backup data bisa. Statusnya tetap pre-release, belum diklaim aman final dan masih terus diurus.',
     kontribusi: 'Saya membangun Muse Hub dengan TypeScript, Vite, Tauri, dan Rust untuk Android, termasuk pemisahan sesi antar-akun, tampilan chat pribadi dan grup, serta halaman landing dan rilis pre-release-nya di GitHub. Saya menulis status pre-release secara jujur, menerima masukan pengujian, dan terus memperbaikinya.',
     skill: ['TypeScript', 'Vite', 'Tauri', 'Rust', 'Android', 'Open source'],
   },
@@ -353,7 +353,7 @@ export default function Page() {
           <aside className="status-box">
             <h4>Status aplikasi.</h4>
             <div className="status-row"><span className="dot on" /><div><strong>Toolsku</strong><br /><span className="tag">toolsku-ochre.vercel.app</span></div><span className="badge on">Online</span></div>
-            <div className="status-row"><span className="dot warn" /><div><strong>Muse Hub</strong><br /><span className="tag">Aplikasi Android · pre-release v0.9.25</span></div><span className="badge warn">Pre-release</span></div>
+            <div className="status-row"><span className="dot warn" /><div><strong>Muse Hub</strong><br /><span className="tag">Aplikasi Android · pre-release v0.9.28</span></div><span className="badge warn">Pre-release</span></div>
             <div className="status-row"><span className="dot on" /><div><strong>Compressku</strong><br /><span className="tag">CLI Python · open source MIT v0.5.0</span></div><span className="badge on">Open source</span></div>
           </aside>
         </div>
