@@ -40,7 +40,7 @@ const PROJECTS = [
   {
     id: 'compressku', num: '03', name: 'Compressku', tag: 'CLI kompres media massal lokal, open source MIT v0.5.0',
     live: 'https://github.com/ReyhanClazee/compressku', repo: 'https://github.com/ReyhanClazee/compressku',
-    status: 'Open source MIT · v0.5.0 · tes Windows ditunggu', cta: 'Lihat Compressku di GitHub',
+    status: 'Open source MIT · v0.5.0', cta: 'Lihat Compressku di GitHub',
     kategori: 'CLI · open source', peran: 'Pembuat & pengelola', jenis: 'Python CLI/TUI',
     pertanyaan: 'Kenapa kompres file harus upload ke situs orang lain?',
     ringkas: 'Kompres foto, video, dan audio massal langsung di komputer sendiri, tanpa upload dan file asli tidak ditimpa. Dashboard terminal dengan cd/pwd, tempel, dan progress, preset Low/Medium/High/wa, target ukuran discord 19MB/email 24MB/formulir 2MB, preset custom, riwayat, dan config AppData.',
@@ -169,7 +169,7 @@ function ProjectPanel() {
                   {p.cta} →
                 </a>
               </div>
-              <p className="demo-note mono">{p.shots ? 'screenshot asli aplikasi' : 'terminal demo — bukan screenshot asli'}</p>
+              <p className="demo-note mono">{p.shots ? 'screenshot asli aplikasi' : 'contoh perintah Compressku'}</p>
             </>
           ) : (
             <>
