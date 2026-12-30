@@ -189,3 +189,5 @@ p{line-height:1.65}.lead{font-size:20px;max-width:34em}.role{font-size:19px;colo
 @media(max-width:800px){.footer-penutup{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.footer-penutup{grid-template-columns:1fr}}
 .footer-penutup{padding-left:5vw;padding-right:5vw}
+.ck-demo{display:grid;gap:8px}.ck-term{background:#16130e;color:#b8f0c8;padding:14px;overflow-x:auto;font-size:13px;line-height:1.6;margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+@media(max-width:640px){.tabs{flex-wrap:wrap}.tab{padding:10px 14px;font-size:16px}}

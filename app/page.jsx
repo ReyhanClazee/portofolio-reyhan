@@ -10,7 +10,7 @@ const PROJECTS = [
   {
     id: 'toolsku', num: '01', name: 'Toolsku', tag: '276 tools online, gratis, tanpa login',
     live: 'https://toolsku-ochre.vercel.app', repo: 'https://github.com/ReyhanClazee/toolsku',
-    kategori: 'Web tools', peran: 'Pembuat & pengelola', jenis: 'Website',
+    status: 'Online · tanpa login', cta: 'Buka Toolsku', kategori: 'Web tools', peran: 'Pembuat & pengelola', jenis: 'Website',
     pertanyaan: 'Kenapa tools online harus login dan mengunggah file pribadi?',
     ringkas: '276 tools gratis tanpa login dalam satu tempat. Banyak proses berjalan lokal di perangkat, label Local/Online jujur, dan hasilnya langsung bisa diunduh.',
     keputusan: 'Local-first dan label jujur: file pengguna sebisa mungkin tidak meninggalkan perangkat, dan tool yang memang online diberi label Online.',
@@ -25,7 +25,7 @@ const PROJECTS = [
   {
     id: 'musehub', num: '02', name: 'Muse Hub', tag: 'Aplikasi Android open source multi-akun Muse (pre-release v0.9.25)',
     live: 'https://reyhanclazee.github.io/Muse-Hub/', repo: 'https://github.com/ReyhanClazee/Muse-Hub',
-    kategori: 'Aplikasi Android', peran: 'Pembuat & pengelola', jenis: 'Android · open source',
+    status: 'Pre-release v0.9.25', cta: 'Lihat Muse Hub', kategori: 'Aplikasi Android', peran: 'Pembuat & pengelola', jenis: 'Android · open source',
     pertanyaan: 'Kenapa mengelola banyak akun Muse harus keluar-masuk terus?',
     ringkas: 'Satu aplikasi Android untuk banyak akun Muse: sesi terpisah per akun, chat pribadi dan grup multi-akun, status serta kuota tampil apa adanya.',
     keputusan: 'Status jujur apa adanya: pre-release ditulis pre-release, kuota yang belum diketahui ditulis belum diketahui, bukan dikarang.',
@@ -37,7 +37,24 @@ const PROJECTS = [
     kontribusi: 'Saya membangun Muse Hub dengan TypeScript, Vite, Tauri, dan Rust untuk Android, termasuk pemisahan sesi antar-akun, tampilan chat pribadi dan grup, serta halaman landing dan rilis pre-release-nya di GitHub. Saya menulis status pre-release secara jujur, menerima masukan pengujian, dan terus memperbaikinya.',
     skill: ['TypeScript', 'Vite', 'Tauri', 'Rust', 'Android', 'Open source'],
   },
+  {
+    id: 'compressku', num: '03', name: 'Compressku', tag: 'CLI kompres media massal lokal, open source MIT v0.5.0',
+    live: 'https://github.com/ReyhanClazee/compressku', repo: 'https://github.com/ReyhanClazee/compressku',
+    status: 'Open source MIT · v0.5.0 · tes Windows ditunggu', cta: 'Lihat Compressku di GitHub',
+    kategori: 'CLI · open source', peran: 'Pembuat & pengelola', jenis: 'Python CLI/TUI',
+    pertanyaan: 'Kenapa kompres file harus upload ke situs orang lain?',
+    ringkas: 'Kompres foto, video, dan audio massal langsung di komputer sendiri, tanpa upload dan file asli tidak ditimpa. Dashboard terminal dengan cd/pwd, tempel, dan progress, preset Low/Medium/High/wa, target ukuran discord 19MB/email 24MB/formulir 2MB, preset custom, riwayat, dan config AppData.',
+    keputusan: 'Lokal dan asli utuh: semua proses di perangkat sendiri, hasil masuk folder keluaran, dan target yang mustahil berhenti di batas layak dengan peringatan jujur, bukan dipaksa sampai rusak.',
+    demoCats: ['Foto', 'Video', 'Audio'],
+    shots: null,
+    flow: ['Pilih file/folder', 'Kompres lokal', 'Hasil baru, asli utuh', 'Mustahil? Berhenti di batas layak'],
+    flowText: ['Pengguna memilih file atau folder media, preset Low/Medium/High/wa, target ukuran, atau preset custom tersimpan.', 'Foto, video, dan audio dikompres massal di komputer sendiri tanpa upload; progress tampil dan bisa resize terminal.', 'Hasil ditulis sebagai file baru di folder keluaran, file asli tidak ditimpa, riwayat sesi tercatat.', 'Kalau target mustahil dicapai, Compressku berhenti di batas minimum layak, menyimpan hasil terkecil yang masih pantas, dan memberi peringatan belum masuk target.'],
+    masalah: 'File foto, video, dan audio sering kegedean untuk dikirim, tapi situs kompres online memaksa upload file pribadi ke server orang lain, membatasi jumlah, dan hasilnya tidak selalu sesuai target ukuran platform. Compressku menjawabnya dengan CLI lokal: kompres massal tanpa upload, preset dan target ukuran per platform, preset custom yang bisa disimpan, riwayat, dan config di AppData. Statusnya open source MIT v0.5.0 dengan 44 tes otomatis lolos dan crosscheck; tes Windows sungguhan masih ditunggu, jadi belum diklaim terbukti di Windows.',
+    kontribusi: 'Saya membangun Compressku dengan Python sebagai CLI dan dashboard TUI terminal: kompres foto/video/audio via Pillow dan FFmpeg, navigasi cd/pwd, tempel dan kursor, progress tahan resize, preset Low/Medium/High/wa, target discord/email/formulir, preset custom eksplisit dan simpan-terakhir, riwayat sesi, serta config AppData yang aman kalau rusak.',
+    skill: ['Python', 'CLI', 'TUI', 'FFmpeg', 'Pillow', 'Open source MIT'],
+  },
 ];
+
 
 const SKILLS = [
   ['Bahasa', ['JavaScript', 'TypeScript', 'Python', 'HTML', 'CSS', 'Rust']],
@@ -61,11 +78,13 @@ function ProjectPanel() {
   const [modal, setModal] = useState(false);
   const [simStep, setSimStep] = useState(0);
   const [simFail, setSimFail] = useState(false);
+  const [ckPreset, setCkPreset] = useState('Medium');
+  const [ckTarget, setCkTarget] = useState('discord 19MB');
   const modalRef = useRef(null);
   const openBtnRef = useRef(null);
   const p = PROJECTS[active];
-  const other = PROJECTS[1 - active];
-  const go = (i) => {setActive((i + 2) % 2); setPicked(0); setStep(0); setSimStep(0); setSimFail(false);};
+  const other = PROJECTS[(active + 1) % PROJECTS.length];
+  const go = (i) => {setActive((i + PROJECTS.length) % PROJECTS.length); setPicked(0); setStep(0); setSimStep(0); setSimFail(false);};
   useEffect(() => {
     if (!modal) return;
     const prevFocus = document.activeElement;
@@ -99,7 +118,7 @@ function ProjectPanel() {
           ))}
         </div>
         <div className="proj-nav">
-          <span className="mono">{p.num} / 02</span>
+          <span className="mono">{p.num} / 03</span>
           <button aria-label="Project sebelumnya" onClick={() => go(active - 1)}>←</button>
           <button aria-label="Project berikutnya" onClick={() => go(active + 1)}>→</button>
         </div>
@@ -126,7 +145,15 @@ function ProjectPanel() {
                 {p.shots ? (
                   <img className="demo-shot" src={p.shots[picked]} alt={`Screenshot ${p.name} — ${p.demoCats[picked]}`} />
                 ) : (
-                  <div className="demo-label"><span className="tag">Kategori tool</span><strong>{p.demoCats[picked]}</strong></div>
+                  <div className="ck-demo">
+                    <span className="tag">Jenis media</span>
+                    <div className="chips">{p.demoCats.map((c, i) => <button key={c} className={picked === i ? 'chip on' : 'chip'} onClick={() => setPicked(i)}>{c}</button>)}</div>
+                    <span className="tag">Preset</span>
+                    <div className="chips">{['Low', 'Medium', 'High', 'wa'].map((c) => <button key={c} className={ckPreset === c ? 'chip on' : 'chip'} onClick={() => setCkPreset(c)}>{c}</button>)}</div>
+                    <span className="tag">Target</span>
+                    <div className="chips">{['discord 19MB', 'email 24MB', 'formulir 2MB'].map((c) => <button key={c} className={ckTarget === c ? 'chip on' : 'chip'} onClick={() => setCkTarget(c)}>{c}</button>)}</div>
+                    <pre className="ck-term mono">{`$ compressku folder/ --preset ${ckPreset} --platform ${ckTarget.split(' ')[0]}\n# ${p.demoCats[picked]} dikompres lokal, tanpa upload\n# target ${ckTarget} · asli tidak ditimpa`}</pre>
+                  </div>
                 )}
                 <div className="demo-nums">
                   {p.demoCats.map((c, i) => (
@@ -135,13 +162,13 @@ function ProjectPanel() {
                     </button>
                   ))}
                 </div>
-                <p className="demo-status"><span>{p.id === 'toolsku' ? 'Online · tanpa login' : 'Pre-release v0.9.25'}</span>
+                <p className="demo-status"><span>{p.status}</span>
                   <span className="tag">{p.demoCats[picked]}</span></p>
                 <a className="btn demo-cta" href={p.live} target="_blank" rel="noreferrer">
-                  {p.id === 'toolsku' ? 'Buka Toolsku' : 'Lihat Muse Hub'} →
+                  {p.cta} →
                 </a>
               </div>
-              <p className="demo-note mono">{p.shots ? 'screenshot asli aplikasi' : 'demo kategori tool'}</p>
+              <p className="demo-note mono">{p.shots ? 'screenshot asli aplikasi' : 'terminal demo — bukan screenshot asli'}</p>
             </>
           ) : (
             <>
@@ -191,8 +218,8 @@ function ProjectPanel() {
                   ? 'Kalau gagal: status ditampilkan apa adanya dan pengguna bisa mencoba lagi, tanpa klaim berhasil palsu.'
                   : p.flowText[simStep]}</p>
                 <div className="sim-actions">
-                  <button className="btn" onClick={() => {setSimFail(false); setSimStep(Math.min(simStep + 1, 2));}}>
-                    {simStep === 2 ? 'Selesai' : 'Lanjut'}
+                  <button className="btn" onClick={() => {setSimFail(false); setSimStep(Math.min(simStep + 1, p.flow.length - 1));}}>
+                    {simStep === p.flow.length - 1 ? 'Selesai' : 'Lanjut'}
                   </button>
                   <button className="btn ghost" onClick={() => setSimFail(true)}>Coba jika gagal</button>
                 </div>
@@ -209,7 +236,7 @@ function ProjectPanel() {
               <div className="chips">{p.skill.map((s) => <span className="chip static" key={s}>{s}</span>)}</div>
               <div className="modal-foot">
                 <a href={p.repo} target="_blank" rel="noreferrer">Kode di GitHub ↗</a>
-                <button className="linklike" onClick={() => go(1 - active)}>Berikutnya · {other.name} ↗</button>
+                <button className="linklike" onClick={() => go(active + 1)}>Berikutnya · {other.name} ↗</button>
               </div>
             </div>
           </div>
@@ -285,7 +312,7 @@ export default function Page() {
       </section>
 
       <ScrollVelocity text="WEB DEVELOPER • AI WORKFLOW • PROBLEM SOLVER • " />
-      <ScrollVelocity text="TOOLSKU • MUSE HUB • SISTEM AI MULTI-ROLE • " reverse />
+      <ScrollVelocity text="TOOLSKU • MUSE HUB • COMPRESSKU • SISTEM AI MULTI-ROLE • " reverse />
 
       <section id="tentang" className="section">
         <p className="mono label">02 — Tentang</p>
@@ -321,6 +348,7 @@ export default function Page() {
             <h4>Status aplikasi.</h4>
             <div className="status-row"><span className="dot on" /><div><strong>Toolsku</strong><br /><span className="tag">toolsku-ochre.vercel.app</span></div><span className="badge on">Online</span></div>
             <div className="status-row"><span className="dot warn" /><div><strong>Muse Hub</strong><br /><span className="tag">Aplikasi Android · pre-release v0.9.25</span></div><span className="badge warn">Pre-release</span></div>
+            <div className="status-row"><span className="dot on" /><div><strong>Compressku</strong><br /><span className="tag">CLI Python · open source MIT v0.5.0</span></div><span className="badge on">Open source</span></div>
           </aside>
         </div>
       </section>
@@ -389,6 +417,7 @@ export default function Page() {
           <a href="https://github.com/ReyhanClazee/toolsku" target="_blank" rel="noreferrer">Repo Toolsku ↗</a>
           <a href="https://reyhanclazee.github.io/Muse-Hub/" target="_blank" rel="noreferrer">Muse Hub ↗</a>
           <a href="https://github.com/ReyhanClazee/Muse-Hub" target="_blank" rel="noreferrer">Repo Muse Hub ↗</a>
+          <a href="https://github.com/ReyhanClazee/compressku" target="_blank" rel="noreferrer">Compressku · MIT v0.5.0 ↗</a>
         </div>
         <div className="fp-bawah mono">
           <span>© 2026 Reyhan (Clazepl)</span>
